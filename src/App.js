@@ -1,25 +1,38 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import './App/App.css';
+import { Form } from './App/Form';
+import { currencies } from './App/currencies';
 
-function App() {
+const App = () => {
+  const [result, setResult] = useState();
+
+  const calculateResult = (sourceCurrency, targetCurrency, amount) => {
+    const sourceRate = currencies
+      .find(({ short }) => short === sourceCurrency)
+      .rate;
+    const targetRate = currencies
+      .find(({ short }) => short === targetCurrency)
+      .rate;
+
+    const amountInPLN = amount * sourceRate;
+    const targetAmount = amountInPLN / targetRate;
+
+    setResult({
+      sourceAmount: +amount,
+      targetAmount,
+      sourceCurrency,
+      targetCurrency,
+    });
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <Form
+        result={result}
+        calculateResult={calculateResult}
+      />
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
