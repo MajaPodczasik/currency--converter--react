@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import './App/App.css';
 import { Form } from './App/Form';
 import { currencies } from './App/currencies';
+import { Clock } from "./App/Clock";
 
 const App = () => {
   const [result, setResult] = useState();
@@ -27,6 +28,7 @@ const App = () => {
 
   return (
     <div className="app">
+      <Clock/>
       <Form
         result={result}
         calculateResult={calculateResult}
