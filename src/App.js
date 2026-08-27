@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './App/App.css';
+import { AppContainer } from './App/appStyled';
 import { Form } from './App/Form';
 import { currencies } from './App/currencies';
 import { Clock } from "./App/Clock";
@@ -27,13 +27,13 @@ const App = () => {
   }
 
   return (
-    <div className="app">
+    <AppContainer>
       <Clock/>
       <Form
         result={result}
         calculateResult={calculateResult}
       />
-    </div>
+    </AppContainer>
   )
 }
 

@@ -1,7 +1,15 @@
 import React, { useState } from "react";
 import { currencies } from "../currencies";
 import { Result } from "./Result";
-import "./style.css";
+import {
+    FormWrapper,
+    FormHeader,
+    LabelText,
+    FormField,
+    FormSelect,
+    FormButton,
+    FormInfo,
+} from "./styled";
 
 export const Form = ({ calculateResult, result }) => {
     const [sourceCurrency, setSourceCurrency] = useState(currencies[0].short);
@@ -14,32 +22,30 @@ export const Form = ({ calculateResult, result }) => {
     }
 
     return (
-        <form className="form" onSubmit={onSubmit}>
-            <h1 className="form__header">
+        <FormWrapper onSubmit={onSubmit}>
+            <FormHeader>
                 Currency Calculator
-            </h1>
+            </FormHeader>
             <p>
                 <label>
-                    <span className="form__labelText">
+                    <LabelText>
                         Amount:
-                    </span>
-                    <input
+                    </LabelText>
+                    <FormField
                         value={amount}
                         onChange={({ target }) => setAmount(target.value)}
                         placeholder="Enter amount"
-                        className="form__field"
                         type="number"
-                        requiredstep="0.01"
+                        step="0.01"
                     />    
                 </label>
             </p>
             <p>
                 <label>
-                    <span className="form__labelText">
+                    <LabelText>
                          From:
-                    </span>
-                    <select
-                    className="form__field"
+                    </LabelText>
+                    <FormSelect
                     value={sourceCurrency}
                     onChange={({ target }) => setSourceCurrency(target.value)}
                     >
@@ -51,16 +57,15 @@ export const Form = ({ calculateResult, result }) => {
                             {currency.name}
                         </option>    
                         ))}
-                    </select>   
+                    </FormSelect>   
                 </label>
             </p>
             <p>
                 <label>
-                    <span className="form__labelText">
+                    <LabelText>
                          To:
-                    </span>
-                    <select
-                    className="form__field"
+                    </LabelText>
+                    <FormSelect
                     value={targetCurrency}
                     onChange={({ target }) => setTargetCurrency(target.value)}
                     >
@@ -72,18 +77,18 @@ export const Form = ({ calculateResult, result }) => {
                             {currency.name}
                         </option>    
                         ))}
-                    </select>   
+                    </FormSelect>   
                 </label>
             </p>
             <p>
-                <button className="form__button">Calculate!</button>
+                <FormButton>Calculate!</FormButton>
             </p>
 
-            <p className="form__info">
+            <FormInfo>
                 Exchange rates provided by European Central Bank
-            </p>
+            </FormInfo>
 
             <Result result={result} />
-        </form>
+        </FormWrapper>
     );
 };

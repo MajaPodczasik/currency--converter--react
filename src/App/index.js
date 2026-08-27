@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import './App.css';
+import { AppWrapper } from './styled';
 import { Form } from './Form';
 import { currencies } from './currencies';
 
@@ -20,12 +20,12 @@ function App() {
     }
 
     return (
-        <div className="app">
+        <AppWrapper>
             <Form
             result={result}
             calculateResult={calculateResult}
             />
-        </div>
+        </AppWrapper>
     );
 }
 

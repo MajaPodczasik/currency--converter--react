@@ -1,8 +1,8 @@
 import React from "react";
-import "./style.css";
+import { ResultWrapper } from "./styled";
 
 export const Result = ({ result }) => (
-    <p className="result">
+    <ResultWrapper>
         {result !== undefined && (
             <>
                 {result.sourceAmount.toFixed(2)}&nbsp;{result.sourceCurrency}&nbsp;=&nbsp;
@@ -12,5 +12,5 @@ export const Result = ({ result }) => (
                 </strong>
             </>
         )}    
-    </p>
+    </ResultWrapper>
 );
